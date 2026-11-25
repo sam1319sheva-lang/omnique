@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Roles live in `public.user_roles` (admin/customer); UI gating uses `Guard` in `src/components/site/Guard.tsx`, real enforcement is RLS + the `validate_booking` trigger — keep booking rules in the database so they can't be bypassed.
+- Slot availability is computed client-side by `src/lib/slots.ts` (tested) and re-checked by the trigger on insert.
