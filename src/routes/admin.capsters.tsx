@@ -13,7 +13,8 @@ function Capsters() {
   const opts = outlets.map((o) => ({ value: o.id, label: o.nama_outlet }));
   return (
     <div className="space-y-16">
-      {opts.length > 0 && <Crud table="capsters" title="Capsters" orderBy="nama_capster" fields={[
+      {opts.length > 0 && <Crud table="capsters" title="Capsters" orderBy="nama_capster" select="id,outlet_id,nama_capster,status"
+        enrich={async (rows) => { const { data } = await supabase.rpc("admin_capster_phones"); return rows.map((r) => ({ ...r, no_hp: data?.find((p) => p.id === r.id)?.no_hp ?? "" })); }} fields={[
         { key: "nama_capster", label: "Name" }, { key: "no_hp", label: "Phone" },
         { key: "outlet_id", label: "Outlet", type: "select", options: opts },
         { key: "status", label: "Status", type: "select", options: [{ value: "aktif", label: "Active" }, { value: "nonaktif", label: "Inactive" }] },

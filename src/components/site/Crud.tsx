@@ -11,13 +11,13 @@ import { supabase } from "@/integrations/supabase/client";
 export interface Field { key: string; label: string; type?: "text" | "number" | "time" | "date" | "select" | "bool"; options?: { value: string; label: string }[]; optional?: boolean; render?: (v: unknown) => string }
 type Row = Record<string, any> & { id: string };
 
-export function Crud({ table, title, fields, filter, orderBy, defaults = {} }: { table: "outlets" | "services" | "capsters" | "capster_schedules"; title: string; fields: Field[]; filter?: [string, string]; orderBy: string; defaults?: Record<string, unknown> }) {
+export function Crud({ table, title, fields, filter, orderBy, defaults = {}, select = "*", enrich }: { select?: string; enrich?: (rows: Row[]) => Promise<Row[]>; table: "outlets" | "services" | "capsters" | "capster_schedules"; title: string; fields: Field[]; filter?: [string, string]; orderBy: string; defaults?: Record<string, unknown> }) {
   const qc = useQueryClient();
   const key = ["admin", table, filter?.[1]];
   const { data = [] } = useQuery({ queryKey: key, queryFn: async () => {
-    let q = supabase.from(table).select("*").order(orderBy);
+    let q = supabase.from(table).select(select).order(orderBy);
     if (filter) q = q.eq(filter[0], filter[1]);
-    const { data, error } = await q; if (error) throw error; return data as Row[];
+    const { data, error } = await q; if (error) throw error; const rows = data as unknown as Row[]; return enrich ? enrich(rows) : rows;
   } });
   const [edit, setEdit] = useState<Record<string, any> | null>(null);
 

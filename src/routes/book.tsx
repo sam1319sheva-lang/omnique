@@ -39,7 +39,7 @@ function Book() {
 
   const { data: outlets = [] } = useQuery({ queryKey: ["outlets-public"], queryFn: async () => (await supabase.from("outlets").select("*").eq("status", "aktif").order("nama_outlet")).data ?? [] });
   const { data: services = [] } = useQuery({ queryKey: ["services"], queryFn: async () => (await supabase.from("services").select("*").order("harga")).data ?? [] });
-  const { data: capsters = [] } = useQuery({ enabled: !!outlet, queryKey: ["capsters", outlet], queryFn: async () => (await supabase.from("capsters").select("*").eq("outlet_id", outlet).eq("status", "aktif")).data ?? [] });
+  const { data: capsters = [] } = useQuery({ enabled: !!outlet, queryKey: ["capsters", outlet], queryFn: async () => (await supabase.from("capsters").select("id,nama_capster,outlet_id,status").eq("outlet_id", outlet).eq("status", "aktif")).data ?? [] });
   const svc = services.find((s) => s.id === service);
   const { data: slots = [], isFetching } = useQuery({
     enabled: !!capster && !!svc && !!date, queryKey: ["slots", capster, date, service],
