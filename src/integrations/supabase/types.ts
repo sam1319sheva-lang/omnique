@@ -262,6 +262,20 @@ export type Database = {
           no_hp: string
         }[]
       }
+      bookable_capsters: {
+        Args: { _outlet: string }
+        Returns: {
+          id: string
+          nama_capster: string
+        }[]
+      }
+      capster_availability: {
+        Args: { _capster: string; _date: string }
+        Returns: {
+          jam_mulai: string
+          jam_selesai: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

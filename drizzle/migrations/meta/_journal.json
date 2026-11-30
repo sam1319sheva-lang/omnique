@@ -15,6 +15,13 @@
       "when": 1795573295276,
       "tag": "0001_restrict_capster_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796032504602,
+      "tag": "0002_scope_capster_reads",
+      "breakpoints": true
     }
   ]
 }
